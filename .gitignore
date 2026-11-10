@@ -1,6 +1,7 @@
 # Local Worker secrets for `wrangler dev` — NEVER commit real keys.
 .dev.vars
 .dev.vars.*
+!.dev.vars.example
 
 # Wrangler / node noise
 .wrangler/

@@ -1,0 +1,19 @@
+# Local dev vars for `wrangler dev` — copy to worker/.dev.vars and fill in
+# your own values. NEVER commit real keys: .dev.vars is git-ignored.
+# For deploys, set secrets with `npx wrangler secret put <NAME>` instead.
+
+# LLM provider: gemini (primary) or groq (fallback)
+LLM_PROVIDER=gemini
+
+# API keys (leave empty until you add your own — no key means a clean
+# "not configured" answer, never an error page)
+GEMINI_API_KEY=
+GROQ_API_KEY=
+
+# Origins allowed to call /api/chat from a browser
+ALLOWED_ORIGINS=https://randhirsingh77.github.io
+
+# Abuse controls
+DAILY_CAP=350
+PER_IP_PER_MIN=10
+MAX_MESSAGE_CHARS=800
