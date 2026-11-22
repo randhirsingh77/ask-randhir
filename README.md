@@ -48,6 +48,16 @@ Worker falls back automatically. If **neither** key is set, `/api/chat`
 returns a clean `503 {"error":"not_configured", …}` — the site deploys
 safely before any key exists.
 
+**Limits and origins** — the vars that control the caps in the Architecture section above. All optional, with the defaults shown; I set them in `wrangler.jsonc` vars, or in `worker/.dev.vars` for local dev (see `worker/.dev.vars.example`).
+
+| Var | Default | What it does |
+|---|---|---|
+| `DAILY_CAP` | `350` | Global daily cap on chat requests — exact only when `CHAT_KV` is bound, per-isolate in memory otherwise |
+| `PER_IP_PER_MIN` | `10` | Max requests per IP per minute |
+| `MAX_MESSAGE_CHARS` | `800` | Longest message I accept; longer ones are refused |
+| `ALLOWED_ORIGINS` | `https://randhirsingh77.github.io` | Comma-separated browser origins allowed to call `/api/chat` (the Worker's own origin is always allowed) |
+| `CHAT_KV` | — (optional) | KV namespace binding that makes the daily cap exact and global instead of per-isolate |
+
 ## How the guardrail works
 
 Layered, because a system prompt alone is not a boundary:
